@@ -13,7 +13,7 @@ CORS(app, resources={
         "origins": [
             "http://localhost:8000",
             "https://*.onrender.com",
-            "https://fitbot-frontend.onrender.com"
+            "https://fitness-faq-frontend.onrender.com"
         ]
     }
 }) # Enable CORS for all routes
