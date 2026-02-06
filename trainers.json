@@ -1,0 +1,285 @@
+{
+  "trainers": [
+    {
+      "id": "T001",
+      "name": "Sarah Chen",
+      "specialty": "Yoga & Mindfulness",
+      "secondarySpecialties": ["Flexibility", "Meditation"],
+      "experience": 8,
+      "certifications": [
+        "RYT-500 (Registered Yoga Teacher)",
+        "Meditation Instructor",
+        "Prenatal Yoga Certified"
+      ],
+      "bio": "Sarah discovered yoga during her corporate career and never looked back. With 8 years of teaching experience, she specializes in vinyasa flow and mindfulness practices. Her classes blend traditional yoga philosophy with modern fitness principles.",
+      "education": "BA in Exercise Science, Yoga Alliance Certified",
+      "languages": ["English", "Mandarin"],
+      "availability": {
+        "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "preferredTimes": ["morning", "lunch"]
+      },
+      "rating": 4.9,
+      "totalReviews": 342,
+      "classesTeaching": [1, 8],
+      "achievements": [
+        "Yoga Alliance E-RYT 500",
+        "Featured in Yoga Journal Magazine",
+        "Workshop Leader at National Yoga Conference"
+      ],
+      "philosophy": "Yoga is not about touching your toes, it's about what you learn on the way down.",
+      "funFact": "Can hold a headstand for 10 minutes!",
+      "socialMedia": {
+        "instagram": "@sarahflowsyoga",
+        "website": "sarahchenyoga.com"
+      }
+    },
+    {
+      "id": "T002",
+      "name": "Mike Johnson",
+      "specialty": "HIIT & Strength Training",
+      "secondarySpecialties": ["CrossFit", "Athletic Conditioning"],
+      "experience": 6,
+      "certifications": [
+        "NASM Certified Personal Trainer",
+        "CrossFit Level 2 Trainer",
+        "TRX Certified Instructor"
+      ],
+      "bio": "Former college football player turned fitness coach. Mike brings athletic intensity and sports science knowledge to every class. He's known for pushing students beyond their limits while keeping workouts fun and engaging.",
+      "education": "BS in Kinesiology, Multiple Specialty Certifications",
+      "languages": ["English", "Spanish"],
+      "availability": {
+        "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "preferredTimes": ["morning", "evening"]
+      },
+      "rating": 4.8,
+      "totalReviews": 289,
+      "classesTeaching": [2, 9],
+      "achievements": [
+        "Former D1 College Athlete",
+        "Trained Olympic Athletes",
+        "Published in Men's Health Magazine"
+      ],
+      "philosophy": "Your body can stand almost anything. It's your mind you have to convince.",
+      "funFact": "Once completed a 24-hour workout challenge for charity",
+      "socialMedia": {
+        "instagram": "@mikefitcoach",
+        "youtube": "MikeJohnsonFitness"
+      }
+    },
+    {
+      "id": "T003",
+      "name": "Emma Davis",
+      "specialty": "Indoor Cycling",
+      "secondarySpecialties": ["Cardio", "Endurance Training"],
+      "experience": 5,
+      "certifications": [
+        "Spinning Certified Instructor",
+        "ACE Group Fitness Instructor",
+        "Schwinn Cycling Certified"
+      ],
+      "bio": "Emma's high-energy classes are legendary. As a competitive cyclist turned instructor, she knows how to create challenging yet accessible rides. Her playlists are as fierce as her intervals!",
+      "education": "BA in Communications, Multiple Cycling Certifications",
+      "languages": ["English"],
+      "availability": {
+        "days": ["Monday", "Wednesday", "Friday", "Saturday"],
+        "preferredTimes": ["evening", "weekend"]
+      },
+      "rating": 4.9,
+      "totalReviews": 415,
+      "classesTeaching": [3],
+      "achievements": [
+        "Regional Cycling Champion",
+        "Master Spinning Instructor",
+        "Featured Peloton-style Content Creator"
+      ],
+      "philosophy": "Life is like riding a bicycle. To keep your balance, you must keep moving.",
+      "funFact": "Cycled 100 miles on her 30th birthday",
+      "socialMedia": {
+        "instagram": "@emmaspins",
+        "spotify": "Emma's Cycling Playlists"
+      }
+    },
+    {
+      "id": "T004",
+      "name": "Lisa Wong",
+      "specialty": "Pilates",
+      "secondarySpecialties": ["Barre", "Core Strength", "Rehabilitation"],
+      "experience": 10,
+      "certifications": [
+        "PMA Certified Pilates Teacher",
+        "Barre Instructor Certification",
+        "Physical Therapy Assistant"
+      ],
+      "bio": "With a background in physical therapy, Lisa brings anatomical precision to every movement. She's the go-to instructor for injury recovery and building foundational strength. Her attention to form is unmatched.",
+      "education": "MS in Physical Therapy, Comprehensive Pilates Training",
+      "languages": ["English", "Cantonese"],
+      "availability": {
+        "days": ["Tuesday", "Thursday", "Saturday"],
+        "preferredTimes": ["morning", "afternoon"]
+      },
+      "rating": 5.0,
+      "totalReviews": 478,
+      "classesTeaching": [4, 11],
+      "achievements": [
+        "20+ Years Combined Experience in Movement",
+        "Developed Injury Recovery Program",
+        "Master Trainer for Barre Certification"
+      ],
+      "philosophy": "Pilates is complete coordination of body, mind, and spirit.",
+      "funFact": "Can do 100 perfect push-ups without breaking form",
+      "socialMedia": {
+        "instagram": "@lisapilates",
+        "website": "lisawongpilates.com"
+      }
+    },
+    {
+      "id": "T005",
+      "name": "Jake Martinez",
+      "specialty": "Boxing",
+      "secondarySpecialties": ["Kickboxing", "Self-Defense"],
+      "experience": 7,
+      "certifications": [
+        "USA Boxing Coach Certification",
+        "Personal Defense Readiness Instructor",
+        "First Aid & CPR Certified"
+      ],
+      "bio": "Professional boxing coach with a passion for making combat sports accessible to everyone. Jake's classes focus on proper technique, fitness, and building confidence. His beginner-friendly approach welcomes all levels.",
+      "education": "Trained at Olympic Boxing Academy, Self-Defense Certifications",
+      "languages": ["English", "Spanish"],
+      "availability": {
+        "days": ["Monday", "Wednesday", "Friday"],
+        "preferredTimes": ["evening"]
+      },
+      "rating": 4.8,
+      "totalReviews": 267,
+      "classesTeaching": [5],
+      "achievements": [
+        "Former Amateur Boxing Champion",
+        "Coached State Champions",
+        "Self-Defense Workshop Leader"
+      ],
+      "philosophy": "Boxing is the ultimate chess match. It's science, not violence.",
+      "funFact": "Trains local police in self-defense techniques",
+      "socialMedia": {
+        "instagram": "@jakethebox",
+        "youtube": "JakeMartinezBoxing"
+      }
+    },
+    {
+      "id": "T006",
+      "name": "Maria Garcia",
+      "specialty": "Zumba & Dance Fitness",
+      "secondarySpecialties": ["Latin Dance", "Aerobics"],
+      "experience": 6,
+      "certifications": [
+        "Licensed Zumba Instructor",
+        "Group Fitness Certified",
+        "Dance Education Specialist"
+      ],
+      "bio": "Maria brings the party to fitness! With a background in professional Latin dance, she creates infectious energy in every class. Her motto: if you're not smiling, you're not doing it right!",
+      "education": "BFA in Dance, Zumba Education Specialist",
+      "languages": ["English", "Spanish", "Portuguese"],
+      "availability": {
+        "days": ["Tuesday", "Thursday", "Saturday"],
+        "preferredTimes": ["evening", "weekend"]
+      },
+      "rating": 4.9,
+      "totalReviews": 523,
+      "classesTeaching": [6],
+      "achievements": [
+        "Zumba Jammer (Elite Instructor)",
+        "International Dance Performer",
+        "1M+ Social Media Followers"
+      ],
+      "philosophy": "Ditch the workout, join the party!",
+      "funFact": "Has performed in 15 countries",
+      "socialMedia": {
+        "instagram": "@mariazumbafit",
+        "tiktok": "@mariagarciafitness"
+      }
+    },
+    {
+      "id": "T007",
+      "name": "Marcus Thompson",
+      "specialty": "Powerlifting & Strength",
+      "secondarySpecialties": ["TRX", "Functional Training"],
+      "experience": 9,
+      "certifications": [
+        "NSCA Certified Strength Coach",
+        "USA Powerlifting Coach",
+        "TRX Master Trainer"
+      ],
+      "bio": "Marcus is a competitive powerlifter who loves sharing the mental and physical benefits of strength training. His systematic approach helps beginners and advanced lifters alike achieve their strength goals safely.",
+      "education": "BS in Exercise Physiology, Advanced Strength Coaching",
+      "languages": ["English"],
+      "availability": {
+        "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "preferredTimes": ["afternoon", "evening"]
+      },
+      "rating": 4.9,
+      "totalReviews": 198,
+      "classesTeaching": [7, 12],
+      "achievements": [
+        "State Powerlifting Record Holder",
+        "Coached National Competitors",
+        "Featured in Powerlifting Magazine"
+      ],
+      "philosophy": "Strong body, strong mind, strong character.",
+      "funFact": "Deadlifts 700+ pounds",
+      "socialMedia": {
+        "instagram": "@marcuslifts",
+        "youtube": "MarcusStrengthCoach"
+      }
+    },
+    {
+      "id": "T008",
+      "name": "Rachel Kim",
+      "specialty": "Aqua Fitness",
+      "secondarySpecialties": ["Water Aerobics", "Swim Instruction"],
+      "experience": 7,
+      "certifications": [
+        "Aquatic Exercise Association Certified",
+        "Water Safety Instructor",
+        "Arthritis Foundation Aquatic Program"
+      ],
+      "bio": "Rachel specializes in low-impact water workouts that are gentle on joints but tough on calories. Former competitive swimmer, she understands water resistance and how to maximize aquatic exercise benefits.",
+      "education": "BS in Recreation Management, Aquatic Specialist Certification",
+      "languages": ["English", "Korean"],
+      "availability": {
+        "days": ["Monday", "Wednesday", "Friday"],
+        "preferredTimes": ["morning", "afternoon"]
+      },
+      "rating": 4.8,
+      "totalReviews": 156,
+      "classesTeaching": [10],
+      "achievements": [
+        "Former Division II Swimmer",
+        "Senior Fitness Specialist",
+        "Created Adaptive Aquatics Program"
+      ],
+      "philosophy": "Water is the driving force of all nature.",
+      "funFact": "Swam across a lake for environmental awareness",
+      "socialMedia": {
+        "instagram": "@rachelaquafit"
+      }
+    }
+  ],
+  "metadata": {
+    "totalTrainers": 8,
+    "specialties": [
+      "Yoga",
+      "HIIT",
+      "Cycling",
+      "Pilates",
+      "Boxing",
+      "Dance",
+      "Strength",
+      "Aqua Fitness"
+    ],
+    "averageExperience": 7.25,
+    "averageRating": 4.88,
+    "totalCertifications": 54,
+    "languages": ["English", "Spanish", "Mandarin", "Cantonese", "Portuguese", "Korean"],
+    "lastUpdated": "2026-02-05T00:00:00Z"
+  }
+}

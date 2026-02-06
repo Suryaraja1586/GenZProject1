@@ -1,0 +1,243 @@
+{
+  "classes": [
+    {
+      "id": 1,
+      "name": "Morning Yoga Flow",
+      "trainer": "Sarah Chen",
+      "trainerId": "T001",
+      "schedule": {
+        "days": ["Monday", "Wednesday", "Friday"],
+        "time": "07:00",
+        "duration": 60
+      },
+      "capacity": 20,
+      "enrolled": 15,
+      "difficulty": "Beginner",
+      "category": "Yoga",
+      "description": "Start your day with energizing vinyasa flow sequences",
+      "equipment": ["Yoga mat", "Blocks", "Strap"],
+      "price": 25,
+      "tags": ["morning", "flexibility", "mindfulness"]
+    },
+    {
+      "id": 2,
+      "name": "HIIT Blast",
+      "trainer": "Mike Johnson",
+      "trainerId": "T002",
+      "schedule": {
+        "days": ["Tuesday", "Thursday"],
+        "time": "18:00",
+        "duration": 45
+      },
+      "capacity": 15,
+      "enrolled": 12,
+      "difficulty": "Advanced",
+      "category": "Cardio",
+      "description": "High-intensity interval training for maximum calorie burn",
+      "equipment": ["None required"],
+      "price": 30,
+      "tags": ["evening", "cardio", "fat-burn", "intense"]
+    },
+    {
+      "id": 3,
+      "name": "Spin Cycle Pro",
+      "trainer": "Emma Davis",
+      "trainerId": "T003",
+      "schedule": {
+        "days": ["Monday", "Wednesday", "Friday"],
+        "time": "18:30",
+        "duration": 50
+      },
+      "capacity": 25,
+      "enrolled": 20,
+      "difficulty": "Intermediate",
+      "category": "Cycling",
+      "description": "High-energy indoor cycling with motivating music",
+      "equipment": ["Spin bike", "Water bottle", "Towel"],
+      "price": 28,
+      "tags": ["evening", "cardio", "music", "group"]
+    },
+    {
+      "id": 4,
+      "name": "Pilates Core Strength",
+      "trainer": "Lisa Wong",
+      "trainerId": "T004",
+      "schedule": {
+        "days": ["Tuesday", "Thursday"],
+        "time": "09:00",
+        "duration": 55
+      },
+      "capacity": 18,
+      "enrolled": 10,
+      "difficulty": "Beginner",
+      "category": "Pilates",
+      "description": "Build core strength and improve posture",
+      "equipment": ["Mat", "Small ball", "Resistance band"],
+      "price": 27,
+      "tags": ["morning", "core", "posture", "low-impact"]
+    },
+    {
+      "id": 5,
+      "name": "Boxing Fundamentals",
+      "trainer": "Jake Martinez",
+      "trainerId": "T005",
+      "schedule": {
+        "days": ["Monday", "Wednesday"],
+        "time": "19:00",
+        "duration": 60
+      },
+      "capacity": 20,
+      "enrolled": 18,
+      "difficulty": "Intermediate",
+      "category": "Boxing",
+      "description": "Learn proper boxing technique while getting a great workout",
+      "equipment": ["Boxing gloves", "Hand wraps", "Heavy bag"],
+      "price": 32,
+      "tags": ["evening", "martial-arts", "strength", "cardio"]
+    },
+    {
+      "id": 6,
+      "name": "Zumba Party",
+      "trainer": "Maria Garcia",
+      "trainerId": "T006",
+      "schedule": {
+        "days": ["Tuesday", "Thursday", "Saturday"],
+        "time": "17:30",
+        "duration": 50
+      },
+      "capacity": 30,
+      "enrolled": 25,
+      "difficulty": "Beginner",
+      "category": "Dance",
+      "description": "Dance your way to fitness with Latin-inspired moves",
+      "equipment": ["Comfortable shoes"],
+      "price": 22,
+      "tags": ["evening", "dance", "fun", "cardio", "beginner-friendly"]
+    },
+    {
+      "id": 7,
+      "name": "Power Lifting",
+      "trainer": "Marcus Thompson",
+      "trainerId": "T007",
+      "schedule": {
+        "days": ["Monday", "Wednesday", "Friday"],
+        "time": "17:00",
+        "duration": 75
+      },
+      "capacity": 12,
+      "enrolled": 10,
+      "difficulty": "Advanced",
+      "category": "Strength",
+      "description": "Master the big three: squat, bench press, and deadlift",
+      "equipment": ["Barbell", "Plates", "Power rack", "Belt"],
+      "price": 35,
+      "tags": ["evening", "strength", "powerlifting", "advanced"]
+    },
+    {
+      "id": 8,
+      "name": "Gentle Stretch & Mobility",
+      "trainer": "Sarah Chen",
+      "trainerId": "T001",
+      "schedule": {
+        "days": ["Tuesday", "Thursday"],
+        "time": "12:00",
+        "duration": 45
+      },
+      "capacity": 20,
+      "enrolled": 8,
+      "difficulty": "Beginner",
+      "category": "Flexibility",
+      "description": "Improve flexibility and reduce muscle tension",
+      "equipment": ["Yoga mat", "Foam roller"],
+      "price": 20,
+      "tags": ["lunch", "flexibility", "recovery", "relaxation"]
+    },
+    {
+      "id": 9,
+      "name": "CrossFit WOD",
+      "trainer": "Mike Johnson",
+      "trainerId": "T002",
+      "schedule": {
+        "days": ["Monday", "Wednesday", "Friday"],
+        "time": "06:00",
+        "duration": 60
+      },
+      "capacity": 15,
+      "enrolled": 14,
+      "difficulty": "Advanced",
+      "category": "CrossFit",
+      "description": "Constantly varied functional movements at high intensity",
+      "equipment": ["Various - provided"],
+      "price": 38,
+      "tags": ["early-morning", "crossfit", "functional", "intense"]
+    },
+    {
+      "id": 10,
+      "name": "Aqua Fitness",
+      "trainer": "Rachel Kim",
+      "trainerId": "T008",
+      "schedule": {
+        "days": ["Monday", "Wednesday", "Friday"],
+        "time": "10:00",
+        "duration": 50
+      },
+      "capacity": 20,
+      "enrolled": 12,
+      "difficulty": "Beginner",
+      "category": "Aqua",
+      "description": "Low-impact water workout for all fitness levels",
+      "equipment": ["Swimsuit", "Water shoes (optional)"],
+      "price": 24,
+      "tags": ["morning", "low-impact", "water", "joint-friendly"]
+    },
+    {
+      "id": 11,
+      "name": "Barre Fitness",
+      "trainer": "Lisa Wong",
+      "trainerId": "T004",
+      "schedule": {
+        "days": ["Tuesday", "Thursday", "Saturday"],
+        "time": "08:00",
+        "duration": 55
+      },
+      "capacity": 15,
+      "enrolled": 11,
+      "difficulty": "Intermediate",
+      "category": "Barre",
+      "description": "Ballet-inspired workout for toning and sculpting",
+      "equipment": ["Barre", "Light weights", "Mat"],
+      "price": 29,
+      "tags": ["morning", "toning", "ballet", "sculpting"]
+    },
+    {
+      "id": 12,
+      "name": "TRX Suspension Training",
+      "trainer": "Marcus Thompson",
+      "trainerId": "T007",
+      "schedule": {
+        "days": ["Tuesday", "Thursday"],
+        "time": "19:30",
+        "duration": 50
+      },
+      "capacity": 12,
+      "enrolled": 9,
+      "difficulty": "Intermediate",
+      "category": "Functional",
+      "description": "Full-body workout using suspension training",
+      "equipment": ["TRX straps (provided)"],
+      "price": 31,
+      "tags": ["evening", "functional", "bodyweight", "core"]
+    }
+  ],
+  "metadata": {
+    "totalClasses": 12,
+    "categories": ["Yoga", "Cardio", "Cycling", "Pilates", "Boxing", "Dance", "Strength", "Flexibility", "CrossFit", "Aqua", "Barre", "Functional"],
+    "difficultyLevels": ["Beginner", "Intermediate", "Advanced"],
+    "priceRange": {
+      "min": 20,
+      "max": 38,
+      "currency": "USD"
+    },
+    "lastUpdated": "2026-02-05T00:00:00Z"
+  }
+}

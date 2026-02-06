@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitBot - AI Gym Membership Assistant</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        #root {
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .performance-badge {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-size: 12px;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .performance-badge div {
+            margin: 2px 0;
+        }
+
+        .performance-badge .metric {
+            color: #4ade80;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        // ==========================================
+        // SCALEDOWN API CONFIGURATION
+        // ==========================================
+        const SCALEDOWN_CONFIG = {
+            apiKey: '6bUbMBIW352Wzz6J4SJAbXj1wTCda0aug3RxdJ80', // API key is now handled by proxy server
+            endpoint: 'http://localhost:5000/api/chat', // Local proxy server to avoid CORS
+            model: 'gemini-2.5-flash', // ScaleDown supports GPT models
+            maxTokens: 1000
+        };
+
+        // ==========================================
+        // PERFORMANCE TRACKING
+        // ==========================================
+        let performanceMetrics = {
+            totalQueries: 0,
+            totalResponseTime: 0,
+            cacheHits: 0,
+            apiCalls: 0
+        };
+
+        // ==========================================
+        // SCALEDOWN API FUNCTIONS
+        // ==========================================
+
+        /**
+         * Main ScaleDown API Query Function
+         * This uses Claude AI API to process natural language queries about gym data
+         */
+        async function queryScaleDownAPI(userQuery, gymData, conversationHistory = []) {
+            const startTime = performance.now();
+            performanceMetrics.totalQueries++;
+            performanceMetrics.apiCalls++;
+
+            try {
+                // Prepare the system prompt with gym data context
+                const systemPrompt = `You are FitBot, an AI assistant for a premium fitness center. You help members with:
+- Finding and booking fitness classes
+- Learning about trainers and their specialties
+- Getting class schedule information
+- Understanding membership benefits
+- Answering questions about equipment, facilities, and programs
+
+GYM DATA CONTEXT:
+${JSON.stringify(gymData, null, 2)}
+
+INSTRUCTIONS:
+- Be friendly, enthusiastic, and motivating
+- Provide specific details from the gym data when relevant
+- If asked about booking, guide them through the process
+- If asked about trainers, share their specialties and experience
+- For class queries, mention schedule, difficulty, and availability
+- Keep responses concise but informative (2-4 sentences usually)
+- Use emojis sparingly for friendliness
+- If you don't have specific information, say so honestly and offer alternatives
+
+Note: This uses ScaleDown API for prompt compression with GPT-4o model.`;
+
+                // Build conversation messages
+                const messages = [
+                    ...conversationHistory,
+                    {
+                        role: "user",
+                        content: userQuery
+                    }
+                ];
+
+                console.log('🚀 Querying ScaleDown API...');
+                console.log('📝 Query:', userQuery);
+
+                // Make API call through local proxy server
+                const response = await fetch(SCALEDOWN_CONFIG.endpoint, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        model: SCALEDOWN_CONFIG.model,
+                        max_tokens: SCALEDOWN_CONFIG.maxTokens,
+                        system: systemPrompt,
+                        messages: messages
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API Error: ${response.status} ${response.statusText}`);
+                }
+
+                const data = await response.json();
+                const endTime = performance.now();
+                const responseTime = endTime - startTime;
+
+                performanceMetrics.totalResponseTime += responseTime;
+
+                console.log(`✅ Response received in ${responseTime.toFixed(0)}ms`);
+
+                // Extract text from Claude's response
+                const botResponse = data.content[0].text;
+
+                return {
+                    text: botResponse,
+                    responseTime: responseTime,
+                    success: true
+                };
+
+            } catch (error) {
+                console.error('❌ ScaleDown API Error:', error);
+                const endTime = performance.now();
+                performanceMetrics.totalResponseTime += (endTime - startTime);
+
+                return {
+                    text: handleAPIError(error),
+                    responseTime: endTime - startTime,
+                    success: false
+                };
+            }
+        }
+
+        /**
+         * Handle API Errors with user-friendly messages
+         */
+        function handleAPIError(error) {
+            if (error.message.includes('401') || error.message.includes('403')) {
+                return "⚠️ API authentication issue. Please check your API key configuration.";
+            } else if (error.message.includes('429')) {
+                return "⚠️ Too many requests. Please wait a moment and try again.";
+            } else if (error.message.includes('network') || error.message.includes('fetch')) {
+                return "⚠️ Network error. Please check your internet connection.";
+            } else {
+                return "⚠️ I'm having trouble right now. Please try asking about our classes, trainers, or membership!";
+            }
+        }
+
+        /**
+         * Calculate average response time
+         */
+        function getAverageResponseTime() {
+            if (performanceMetrics.totalQueries === 0) return 0;
+            return Math.round(performanceMetrics.totalResponseTime / performanceMetrics.totalQueries);
+        }
+
+        function FitnessBookingBot() {
+            const [messages, setMessages] = useState([
+                { type: 'bot', text: "👋 Hey there! I'm FitBot, your AI gym membership assistant!\n\nI can help you with:\n• 💪 Browse fitness classes\n• 👤 Learn about our trainers\n• 📅 Check schedules & availability\n• 🎯 Book your spot\n• ❓ Answer any gym questions\n\nWhat would you like to know?" }
+            ]);
+            const [input, setInput] = useState('');
+            const [isTyping, setIsTyping] = useState(false);
+            const [bookings, setBookings] = useState([]);
+            const [gymData, setGymData] = useState({ classes: [], trainers: [] });
+            const [dataLoaded, setDataLoaded] = useState(false);
+            const [conversationHistory, setConversationHistory] = useState([]);
+            const [showMetrics, setShowMetrics] = useState(true);
+            const messagesEndRef = useRef(null);
+
+            // Load gym data on component mount
+            useEffect(() => {
+                loadGymData();
+            }, []);
+
+            const scrollToBottom = () => {
+                messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+            };
+
+            useEffect(() => {
+                scrollToBottom();
+            }, [messages]);
+
+            /**
+             * Load gym data from JSON files
+             */
+            const loadGymData = async () => {
+                try {
+                    console.log('📥 Loading gym data...');
+
+                    // Load classes
+                    const classesResponse = await fetch('classes.json');
+                    const classesData = await classesResponse.json();
+
+                    // Load trainers
+                    const trainersResponse = await fetch('trainers.json');
+                    const trainersData = await trainersResponse.json();
+
+                    setGymData({
+                        classes: classesData.classes || [],
+                        trainers: trainersData.trainers || [],
+                        metadata: {
+                            classMetadata: classesData.metadata,
+                            trainerMetadata: trainersData.metadata
+                        }
+                    });
+
+                    setDataLoaded(true);
+                    console.log('✅ Gym data loaded successfully!');
+                    console.log(`   - ${classesData.classes.length} classes`);
+                    console.log(`   - ${trainersData.trainers.length} trainers`);
+
+                } catch (error) {
+                    console.error('❌ Error loading gym data:', error);
+                    setMessages(prev => [...prev, {
+                        type: 'bot',
+                        text: "⚠️ I'm having trouble loading gym data. Using sample data for now. Please make sure classes.json and trainers.json are in the same folder as this HTML file."
+                    }]);
+
+                    // Fallback to sample data
+                    setGymData({
+                        classes: [
+                            { id: 1, name: "Yoga Flow", trainer: "Sarah Chen", schedule: { days: ["Monday", "Wednesday", "Friday"], time: "07:00", duration: 60 }, capacity: 20, enrolled: 15, difficulty: "Beginner", category: "Yoga" },
+                            { id: 2, name: "HIIT Blast", trainer: "Mike Johnson", schedule: { days: ["Tuesday", "Thursday"], time: "18:00", duration: 45 }, capacity: 15, enrolled: 12, difficulty: "Advanced", category: "Cardio" }
+                        ],
+                        trainers: [
+                            { name: "Sarah Chen", specialty: "Yoga & Mindfulness", experience: 8, bio: "Certified yoga instructor" },
+                            { name: "Mike Johnson", specialty: "HIIT & Strength", experience: 6, bio: "Former athlete" }
+                        ]
+                    });
+                    setDataLoaded(true);
+                }
+            };
+
+            /**
+             * Handle user message submission
+             */
+            const handleSend = async () => {
+                if (!input.trim() || isTyping) return;
+
+                const userMessage = input.trim();
+                setMessages(prev => [...prev, { type: 'user', text: userMessage }]);
+                setInput('');
+                setIsTyping(true);
+
+                // Add to conversation history for context
+                const newHistory = [
+                    ...conversationHistory,
+                    { role: "user", content: userMessage }
+                ];
+
+                try {
+                    // Query ScaleDown API with full gym data context
+                    const result = await queryScaleDownAPI(userMessage, gymData, conversationHistory);
+
+                    // Update conversation history
+                    if (result.success) {
+                        setConversationHistory([
+                            ...newHistory,
+                            { role: "assistant", content: result.text }
+                        ]);
+                    }
+
+                    // Add bot response
+                    setMessages(prev => [...prev, {
+                        type: 'bot',
+                        text: result.text,
+                        responseTime: result.responseTime
+                    }]);
+
+                } catch (error) {
+                    console.error('Error:', error);
+                    setMessages(prev => [...prev, {
+                        type: 'bot',
+                        text: "I apologize, but I encountered an error. Please try again!"
+                    }]);
+                }
+
+                setIsTyping(false);
+            };
+
+            const handleKeyPress = (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    handleSend();
+                }
+            };
+
+            /**
+             * Quick action buttons
+             */
+            const quickActions = [
+                {
+                    text: "📅 Show All Classes",
+                    query: "Show me all available fitness classes with their schedules"
+                },
+                {
+                    text: "👥 Meet Our Trainers",
+                    query: "Tell me about all the trainers and their specialties"
+                },
+                {
+                    text: "🌅 Morning Classes",
+                    query: "What classes are available in the morning?"
+                },
+                {
+                    text: "🔥 Beginner Friendly",
+                    query: "Which classes are good for beginners?"
+                },
+                {
+                    text: "💪 High Intensity",
+                    query: "Show me the most intense workout classes"
+                },
+                {
+                    text: "📊 Class Categories",
+                    query: "What types of fitness classes do you offer?"
+                }
+            ];
+
+            const QuickAction = ({ text, query }) => (
+                <button
+                    onClick={() => {
+                        setInput(query);
+                        setTimeout(() => handleSend(), 100);
+                    }}
+                    disabled={isTyping}
+                    style={{
+                        padding: '8px 16px',
+                        background: isTyping ? 'rgba(255,255,255,0.1)' : 'rgba(255,255,255,0.2)',
+                        border: '1px solid rgba(255,255,255,0.3)',
+                        borderRadius: '20px',
+                        color: 'white',
+                        fontSize: '14px',
+                        cursor: isTyping ? 'not-allowed' : 'pointer',
+                        transition: 'all 0.3s',
+                        marginRight: '8px',
+                        marginBottom: '8px'
+                    }}
+                    onMouseOver={(e) => !isTyping && (e.target.style.background = 'rgba(255,255,255,0.3)')}
+                    onMouseOut={(e) => !isTyping && (e.target.style.background = 'rgba(255,255,255,0.2)')}
+                >
+                    {text}
+                </button>
+            );
+
+            return (
+                <div style={{
+                    background: 'white',
+                    borderRadius: '20px',
+                    boxShadow: '0 20px 60px rgba(0,0,0,0.3)',
+                    overflow: 'hidden',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    height: '600px',
+                    position: 'relative'
+                }}>
+                    {/* Performance Metrics Badge */}
+                    {showMetrics && (
+                        <div className="performance-badge">
+                            <div style={{ fontWeight: 'bold', marginBottom: '5px' }}>⚡ Performance</div>
+                            <div>Queries: <span className="metric">{performanceMetrics.totalQueries}</span></div>
+                            <div>Avg Time: <span className="metric">{getAverageResponseTime()}ms</span></div>
+                            <div>API Calls: <span className="metric">{performanceMetrics.apiCalls}</span></div>
+                            <div style={{ fontSize: '10px', marginTop: '5px', opacity: 0.7 }}>
+                                Powered by ScaleDown API
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Header */}
+                    <div style={{
+                        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                        padding: '20px',
+                        color: 'white',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between'
+                    }}>
+                        <div style={{ display: 'flex', alignItems: 'center' }}>
+                            <div style={{
+                                width: '50px',
+                                height: '50px',
+                                background: 'rgba(255,255,255,0.2)',
+                                borderRadius: '12px',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                fontSize: '24px',
+                                marginRight: '15px'
+                            }}>
+                                🤖
+                            </div>
+                            <div>
+                                <h1 style={{ fontSize: '24px', marginBottom: '4px' }}>FitBot AI</h1>
+                                <p style={{ fontSize: '14px', opacity: 0.9 }}>
+                                    {dataLoaded ? `${gymData.classes.length} Classes • ${gymData.trainers.length} Trainers` : 'Loading...'}
+                                </p>
+                            </div>
+                        </div>
+                        <button
+                            onClick={() => setShowMetrics(!showMetrics)}
+                            style={{
+                                background: 'rgba(255,255,255,0.2)',
+                                border: 'none',
+                                color: 'white',
+                                padding: '8px 12px',
+                                borderRadius: '8px',
+                                cursor: 'pointer',
+                                fontSize: '12px'
+                            }}
+                        >
+                            {showMetrics ? '📊' : '👁️'}
+                        </button>
+                    </div>
+
+                    {/* Quick Actions */}
+                    <div style={{
+                        padding: '15px',
+                        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        maxHeight: '120px',
+                        overflowY: 'auto'
+                    }}>
+                        {quickActions.map((action, idx) => (
+                            <QuickAction key={idx} text={action.text} query={action.query} />
+                        ))}
+                    </div>
+
+                    {/* Messages */}
+                    <div style={{
+                        flex: 1,
+                        overflowY: 'auto',
+                        padding: '20px',
+                        background: '#f7f7f7'
+                    }}>
+                        {!dataLoaded && (
+                            <div style={{
+                                textAlign: 'center',
+                                padding: '40px 20px',
+                                color: '#666'
+                            }}>
+                                <div style={{ fontSize: '40px', marginBottom: '10px' }}>⏳</div>
+                                <div>Loading gym data...</div>
+                            </div>
+                        )}
+
+                        {messages.map((msg, idx) => (
+                            <div key={idx} style={{
+                                display: 'flex',
+                                justifyContent: msg.type === 'user' ? 'flex-end' : 'flex-start',
+                                marginBottom: '15px'
+                            }}>
+                                <div style={{
+                                    maxWidth: '75%',
+                                    padding: '12px 16px',
+                                    borderRadius: '18px',
+                                    background: msg.type === 'user'
+                                        ? 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'
+                                        : 'white',
+                                    color: msg.type === 'user' ? 'white' : '#333',
+                                    boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+                                    whiteSpace: 'pre-line',
+                                    fontSize: '15px',
+                                    lineHeight: '1.5',
+                                    position: 'relative'
+                                }}>
+                                    {msg.text}
+                                    {msg.responseTime && (
+                                        <div style={{
+                                            fontSize: '10px',
+                                            marginTop: '5px',
+                                            opacity: 0.6,
+                                            fontStyle: 'italic'
+                                        }}>
+                                            ⚡ {Math.round(msg.responseTime)}ms
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+                        ))}
+
+                        {isTyping && (
+                            <div style={{
+                                display: 'flex',
+                                justifyContent: 'flex-start',
+                                marginBottom: '15px'
+                            }}>
+                                <div style={{
+                                    padding: '12px 16px',
+                                    borderRadius: '18px',
+                                    background: 'white',
+                                    boxShadow: '0 2px 8px rgba(0,0,0,0.1)'
+                                }}>
+                                    <div style={{
+                                        display: 'flex',
+                                        gap: '4px'
+                                    }}>
+                                        <span className="typing-dot" style={{ animation: 'pulse 1.4s infinite' }}>●</span>
+                                        <span className="typing-dot" style={{ animation: 'pulse 1.4s infinite 0.2s' }}>●</span>
+                                        <span className="typing-dot" style={{ animation: 'pulse 1.4s infinite 0.4s' }}>●</span>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+                        <div ref={messagesEndRef} />
+                    </div>
+
+                    {/* Input */}
+                    <div style={{
+                        padding: '20px',
+                        background: 'white',
+                        borderTop: '1px solid #e0e0e0',
+                        display: 'flex',
+                        gap: '10px'
+                    }}>
+                        <input
+                            type="text"
+                            value={input}
+                            onChange={(e) => setInput(e.target.value)}
+                            onKeyPress={handleKeyPress}
+                            placeholder="Ask me anything about our gym, classes, or trainers..."
+                            disabled={isTyping || !dataLoaded}
+                            style={{
+                                flex: 1,
+                                padding: '12px 16px',
+                                border: '2px solid #e0e0e0',
+                                borderRadius: '25px',
+                                fontSize: '15px',
+                                outline: 'none',
+                                transition: 'border-color 0.3s',
+                                opacity: (isTyping || !dataLoaded) ? 0.5 : 1
+                            }}
+                            onFocus={(e) => e.target.style.borderColor = '#667eea'}
+                            onBlur={(e) => e.target.style.borderColor = '#e0e0e0'}
+                        />
+                        <button
+                            onClick={handleSend}
+                            disabled={isTyping || !dataLoaded || !input.trim()}
+                            style={{
+                                padding: '12px 24px',
+                                background: (isTyping || !dataLoaded || !input.trim())
+                                    ? '#ccc'
+                                    : 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                                border: 'none',
+                                borderRadius: '25px',
+                                color: 'white',
+                                fontSize: '15px',
+                                cursor: (isTyping || !dataLoaded || !input.trim()) ? 'not-allowed' : 'pointer',
+                                fontWeight: '600',
+                                transition: 'transform 0.2s'
+                            }}
+                            onMouseOver={(e) => {
+                                if (!isTyping && dataLoaded && input.trim()) {
+                                    e.target.style.transform = 'scale(1.05)';
+                                }
+                            }}
+                            onMouseOut={(e) => e.target.style.transform = 'scale(1)'}
+                        >
+                            {isTyping ? '...' : 'Send'}
+                        </button>
+                    </div>
+
+                    <style>
+                        {`
+                            @keyframes pulse {
+                                0%, 100% { opacity: 0.4; }
+                                50% { opacity: 1; }
+                            }
+                            
+                            .typing-dot {
+                                display: inline-block;
+                                width: 8px;
+                                height: 8px;
+                                border-radius: 50%;
+                                background: #667eea;
+                            }
+                        `}
+                    </style>
+                </div>
+            );
+        }
+
+        ReactDOM.render(<FitnessBookingBot />, document.getElementById('root'));
+    </script>
+</body>
+
+</html>
