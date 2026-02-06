@@ -6,7 +6,17 @@ import google.generativeai as genai
 import os
 
 app = Flask(__name__)
-CORS(app)  # Enable CORS for all routes
+# Instead of: CORS(app)
+# Use specific origins:
+CORS(app, resources={
+    r"/*": {
+        "origins": [
+            "http://localhost:8000",
+            "https://*.onrender.com",
+            "https://fitbot-frontend.onrender.com"
+        ]
+    }
+}) # Enable CORS for all routes
 
 # ScaleDown API configuration
 SCALEDOWN_API_KEY = '6bUbMBIW352Wzz6J4SJAbXj1wTCda0aug3RxdJ80'

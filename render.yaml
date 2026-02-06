@@ -1,0 +1,12 @@
+# Render Static Site Configuration
+# This tells Render how to deploy your frontend
+
+# Build command (unnecessary for static HTML, but Render requires it)
+# Leave empty or use:
+build_command = ""
+
+# Publish directory
+publish_directory = "."
+
+# Environment: static
+environment = "static"
